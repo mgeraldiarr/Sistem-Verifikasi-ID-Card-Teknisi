@@ -76,7 +76,7 @@ function MyCardContent() {
   const qrWrapperRef = useRef<HTMLDivElement>(null);
   const currentWeek = useMemo(() => getIsoWeekString(), []);
 
-  const { technician, loading, error, verifyUrl, isValid, formattedExpiryDate, levelText } =
+  const { technician, loading, error, verifyUrl, levelText } =
     useMyTechnicianCard(profile?.technician_id ?? null, profileLoading);
 
   // Load status grooming minggu ini
@@ -193,9 +193,6 @@ function MyCardContent() {
                   <div className={styles.cardStage}>
                     <TechnicianCard3D
                       technician={technician}
-                      levelText={levelText}
-                      formattedExpiryDate={formattedExpiryDate}
-                      isValid={isValid}
                       verifyUrl={verifyUrl}
                     />
 

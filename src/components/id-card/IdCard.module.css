@@ -26,58 +26,36 @@
 }
 
 .front {
-  background: #ece8da;
-  color: #1c1c1a;
+  background: #e6e7e8;
+  color: #171717;
   box-shadow: 0 2em 4em -1.2em rgba(28, 28, 26, 0.35), inset 0 0 0 1px rgba(28, 28, 26, 0.08);
 }
 
 .back {
-  background: #1c1c1a;
-  color: #f4f3ee;
+  background: #171717;
+  color: #fff;
   box-shadow: 0 2em 4em -1.2em rgba(28, 28, 26, 0.45);
 }
 
-/* ---------- Kepala (kedua sisi) ---------- */
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 2.2em 2.2em 0;
-  flex-shrink: 0;
-}
+/* ---------- Kedua sisi (posisi mengikuti desain klien 153.1 x 242.6) ---------- */
 
 .logo {
-  height: 1.8em;
-  width: auto;
-  display: block;
+  /* Logo kanan atas, di kedua sisi */
+  position: absolute;
+  top: 2.85em;
+  right: 2.36em;
+  width: 8.86em;
+  height: auto;
 }
-
-.level {
-  font-size: 1.1em;
-  font-weight: 700;
-  padding: 0.3em 0.75em;
-  border-radius: 0.3em;
-  background: #1c1c1a;
-  color: #ece8da;
-  white-space: nowrap;
-}
-
-.backTitle {
-  font-size: 1.1em;
-  color: rgba(244, 243, 238, 0.6);
-}
-
-/* ---------- Sisi depan ---------- */
 
 .photo {
-  flex: 1;
-  min-height: 0;
-  margin: 1.8em 2.2em 0;
-  border-radius: 0.8em;
+  flex-shrink: 0;
+  width: 17.77em;
+  height: 23.7em;
+  margin: 7.88em auto 0;
+  border-radius: 0.9em;
   overflow: hidden;
-  background: #d9d4c3;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,20 +70,25 @@
 }
 
 .noPhoto {
-  color: rgba(28, 28, 26, 0.3);
+  color: rgba(23, 23, 23, 0.3);
   display: flex;
 }
 
-.identity {
-  padding: 1.7em 2.2em 1.8em;
+/* Tinggi tetap: nama satu atau dua baris tidak menggeser garis di bawahnya */
+.nameArea {
   flex-shrink: 0;
+  height: 6.82em;
+  padding: 1em 2.36em 0;
+  display: flex;
+  align-items: center;
 }
 
 .name {
+  min-width: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 2.5em;
-  line-height: 1.05;
+  font-size: 2.3em;
+  line-height: 1.1;
   letter-spacing: -0.01em;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -113,34 +96,33 @@
   overflow: hidden;
 }
 
-.role {
-  margin-top: 0.45em;
-  font-size: 1.2em;
-  font-weight: 600;
-  color: #da291c;
-}
-
-.meta {
+.card .meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.2em;
-  margin-top: 1.3em;
-  padding-top: 1.1em;
-  border-top: 1px solid rgba(28, 28, 26, 0.18);
+  height: 5.7em;
+  margin: 0 2.36em;
+  border-top: 1px solid #939598;
 }
 
 .meta > div {
   min-width: 0;
+  padding-top: 1.6em;
+}
+
+.meta > div + div {
+  padding-left: 1.75em;
+  border-left: 1px solid #939598;
 }
 
 .meta dt {
-  font-size: 1.05em;
-  color: #6b6960;
+  font-size: 1.15em;
+  color: #58595b;
 }
 
 .meta dd {
-  margin-top: 0.15em;
-  font-size: 1.3em;
+  margin-top: 0.1em;
+  font-family: var(--font-display);
+  font-size: 1.35em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -152,24 +134,42 @@
 
 .band {
   flex-shrink: 0;
-  padding: 0.8em 1.4em;
-  background: #da291c;
-  color: #fff;
-  font-size: 1.05em;
+  height: 4.64em;
+  margin-top: auto;
+  padding: 0 1.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.62em 1.62em 0 0;
+  background: #3fc1c9;
+  color: #171717;
+  font-family: var(--font-display);
+  font-size: 1.1em;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-align: center;
   line-height: 1.25;
 }
 
 /* ---------- Sisi belakang ---------- */
 
+.back .meta {
+  border-top-color: #58595b;
+}
+
+.back .meta > div + div {
+  border-left-color: #58595b;
+}
+
+.back .meta dt {
+  color: #a7a9ac;
+}
+
 .qr {
-  width: 19em;
-  height: 19em;
-  margin: 2.4em auto 0;
-  padding: 1.4em;
-  border-radius: 0.8em;
+  width: 17em;
+  height: 17em;
+  margin: 9.8em auto 4.8em;
+  padding: 1.3em;
+  border-radius: 0.9em;
   background: #fff;
   flex-shrink: 0;
   display: flex;
@@ -177,64 +177,41 @@
   justify-content: center;
 }
 
-.qrCaption {
-  margin-top: 1em !important;
-  text-align: center;
-  font-size: 1.15em;
-  color: rgba(244, 243, 238, 0.7);
-}
-
-.backData {
-  margin: auto 2.2em 0 !important;
-}
-
-.backData > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 0.6em 0;
-  border-bottom: 1px solid rgba(244, 243, 238, 0.14);
-  font-size: 1.2em;
-}
-
-.backData dt {
-  color: rgba(244, 243, 238, 0.6);
-  flex-shrink: 0;
-}
-
-.backData dd {
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.backData .alert {
-  color: #ff7a6e;
-}
-
 .fine {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 1.6em;
-  padding: 1.3em 2.2em 1.6em;
-  font-size: 1.05em;
-  line-height: 1.4;
-  color: rgba(244, 243, 238, 0.55);
+  margin-top: auto;
+  padding: 0 2.36em 1.3em;
+  font-size: 0.95em;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.fine > p:first-child {
+  max-width: 17em;
 }
 
 .callCenter {
+  flex-shrink: 0;
   text-align: right;
   white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12em;
+  font-size: 2em;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .callCenter strong {
   display: block;
-  font-size: 1.35em;
-  color: #fff;
+  font-size: 1.3em;
   font-variant-numeric: tabular-nums;
 }

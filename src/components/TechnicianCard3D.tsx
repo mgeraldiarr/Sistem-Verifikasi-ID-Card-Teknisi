@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { RotateCw } from 'lucide-react';
-import { TechnicianLevel, TechnicianStatus } from '@/types';
 import { IdCardBack, IdCardFront } from './id-card/IdCard';
 
 interface TechnicianData {
@@ -12,24 +11,16 @@ interface TechnicianData {
   service_type?: string | null;
   service_center: string | null;
   photo_url: string | null;
-  technician_status: TechnicianStatus;
-  technician_level: TechnicianLevel;
 }
 
 interface TechnicianCard3DProps {
   technician: TechnicianData;
-  levelText: string;
-  formattedExpiryDate: string;
-  isValid: boolean;
   verifyUrl?: string;
 }
 
 /** Kartu ID digital dua sisi; ketuk kartu atau tombol untuk membalik. */
 export default function TechnicianCard3D({
   technician,
-  levelText,
-  formattedExpiryDate,
-  isValid,
   verifyUrl,
 }: TechnicianCard3DProps) {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -46,15 +37,10 @@ export default function TechnicianCard3D({
           aria-label={isFlipped ? 'Sisi belakang kartu' : 'Sisi depan kartu'}
         >
           <div className="id-card-face" aria-hidden={isFlipped}>
-            <IdCardFront technician={technician} levelText={levelText} />
+            <IdCardFront technician={technician} />
           </div>
           <div className="id-card-face is-back" aria-hidden={!isFlipped}>
-            <IdCardBack
-              technician={technician}
-              verifyUrl={verifyUrl}
-              formattedExpiryDate={formattedExpiryDate}
-              expiryAlert={!isValid}
-            />
+            <IdCardBack technician={technician} verifyUrl={verifyUrl} />
           </div>
         </div>
       </div>
