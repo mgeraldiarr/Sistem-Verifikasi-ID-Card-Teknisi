@@ -102,7 +102,7 @@ export const DSC_BRANCHES = [
 
 /**
  * Label resmi lingkup layanan untuk footer kartu digital & cetak.
- * Contoh: "DIRECT SERVICE CENTER (DSC) - BALI", "AUTHORIZED SERVICE CENTER (ASC) - MEDAN"
+ * Contoh: "Direct Service Center (DSC) – Bali", "Authorized Service Center (ASC) – Medan"
  */
 export function getServiceCenterCardLabel(
     branch: string | null | undefined,
@@ -110,9 +110,9 @@ export function getServiceCenterCardLabel(
 ): string {
     const code = parseServiceType(serviceType) ?? DEFAULT_SERVICE_TYPE;
     const scope = SERVICE_SCOPES.find((s) => s.code === code)!;
-    const prefix = `${scope.fullName.toUpperCase()} (${scope.code})`;
-    const cleanBranch = (branch ?? '').trim().toUpperCase();
-    return cleanBranch ? `${prefix} - ${cleanBranch}` : prefix;
+    const prefix = `${scope.fullName} (${scope.code})`;
+    const cleanBranch = (branch ?? '').trim();
+    return cleanBranch ? `${prefix} – ${cleanBranch}` : prefix;
 }
 
 /**

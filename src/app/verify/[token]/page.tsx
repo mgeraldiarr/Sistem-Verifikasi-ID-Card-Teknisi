@@ -1,6 +1,6 @@
 // src/app/verify/[token]/page.tsx
 import { supabaseAdmin } from '@/lib/server/supabase-admin';
-import { evaluateCardStatus, getLevelCardLabel } from '@/lib/card-status';
+import { evaluateCardStatus } from '@/lib/card-status';
 import { notFound } from 'next/navigation';
 import { Clock, ShieldCheck, ShieldX } from 'lucide-react';
 import TechnicianCard3D from '@/components/TechnicianCard3D';
@@ -110,8 +110,6 @@ export default async function VerifyTechnicianPage({ params }: PageProps) {
     timeStyle: 'medium',
   });
 
-  const levelText = getLevelCardLabel(technician.technician_level);
-
   const invalidReason = !isTechnicianActive
     ? 'Teknisi ini sudah tidak aktif di MODENA.'
     : !cardInfo
@@ -138,12 +136,7 @@ export default async function VerifyTechnicianPage({ params }: PageProps) {
           </div>
         </div>
 
-        <TechnicianCard3D
-          technician={technician}
-          levelText={levelText}
-          formattedExpiryDate={formattedExpiryDate}
-          isValid={isValid}
-        />
+        <TechnicianCard3D technician={technician} />
 
         <div className="panel panel-pad" style={{ width: '100%' }}>
           <dl className="detail-list">
